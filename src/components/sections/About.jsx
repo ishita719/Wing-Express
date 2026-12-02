@@ -36,7 +36,7 @@ export default function About() {
             ))}
           </div>
 
-          <Reveal delay={450} className="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-8">
+          <Reveal delay={450} className="mt-10 grid grid-cols-2 gap-4 border-t sm:grid-cols-4 border-line pt-8">
             {about.facts.map((f) => (
               <div key={f.label}>
                 <p className="font-display text-2xl font-extrabold text-ink sm:text-3xl">{f.value}</p>

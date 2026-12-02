@@ -220,7 +220,7 @@ export const communities = [
 export const about = {
   title: 'Island based, on the road every day',
   paragraphs: [
-    'EagleWing Express Ltd. is a freight and delivery company with its base terminal in Nanaimo, on Vancouver Island, British Columbia. We run daily between Victoria, Campbell River and Port Alberni, and every day across to the Lower Mainland via Duke Point – Tsawwassen.',
+    'EagleWing Express Ltd. was established in 2024 by owner Gurkirat Jawanda. It is a freight and delivery company with its base terminal in Nanaimo, on Vancouver Island, British Columbia. We run daily between Victoria, Campbell River and Port Alberni, and every day across to the Lower Mainland via Duke Point – Tsawwassen.',
     'Our fleet of seven 3 ton and 5 ton trucks carries tailgate lifts, so we can deliver to homes, job sites and shops that have no loading dock or forklift — tailgate delivery is our specialty.',
     'Our phones are answered Monday to Friday, 8 am to 8 pm, and deliveries can be booked any day of the week. When you call, you speak with the team that is actually handling your shipment.',
   ],
@@ -231,6 +231,7 @@ export const about = {
     { code: 'ferry', name: 'Duke Point – Tsawwassen', span: 'Nanaimo ⇄ Lower Mainland, daily' },
   ],
   facts: [
+    { value: '2024', label: 'Established' },
     { value: '7', label: 'Trucks on the Island' },
     { value: 'Daily', label: 'Island & mainland runs' },
     { value: '~265 km', label: 'Victoria to Campbell River' },
@@ -300,7 +301,11 @@ export const faqs = [
   },
   {
     q: 'What happens if my freight is lost or damaged?',
-    a: 'Freight in BC is carried under the standard conditions of carriage in the Motor Vehicle Act Regulations (Division 37). Under those conditions, carrier liability for loss or damage is limited to $4.41 per kg ($2 per lb), unless you declare a higher value when you book; an extra charge may apply for declared value. This liability limit is not cargo insurance, so if your goods are worth more, declare their value when you book or ask dispatch about your options.',
+    a: 'Every shipment travels on a bill of lading under the standard conditions of carriage in BC’s Motor Vehicle Act Regulations (Division 37). Under those conditions, carrier liability for loss or damage is limited to $4.41 per kg ($2 per lb), unless you declare a higher value on the bill of lading when you book; an extra charge may apply for declared value. This liability limit is not cargo insurance.',
+  },
+  {
+    q: 'Is my freight insured?',
+    a: 'We do not carry cargo insurance on every shipment. If your goods need it, we can arrange insurance for that particular shipment: just ask dispatch when you book. You can also declare a higher value on the bill of lading.',
   },
   {
     q: 'How do I report loss or damage?',
