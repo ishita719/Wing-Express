@@ -12,7 +12,8 @@ export default function Contact() {
       <PageHero
         eyebrow="Contact & quote"
         icon={Send}
-        title="Tell us what is moving, and where"
+        title="Get a Free Freight Quote"
+        subtitle="Tell us what is moving, and where"
         text={`Send the form below, call ${company.phone} or email ${company.email}. Phones are answered ${company.phoneHoursShort}, and deliveries run ${company.deliveryDays}.`}
       />
       <Quote />

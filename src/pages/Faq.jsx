@@ -11,7 +11,8 @@ export default function Faq() {
       <PageHero
         eyebrow="FAQ"
         icon={CircleHelp}
-        title="Questions? Here are straight answers"
+        title="Vancouver Island Freight FAQ"
+        subtitle="Questions? Here are straight answers"
         text={`${faqs.length} of the questions shippers ask us most — about areas, hours, booking, pricing and preparing your freight.`}
       />
       <FaqSection />

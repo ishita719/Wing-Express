@@ -32,7 +32,7 @@ export const pages = [
     path: '/services',
     file: 'services.html',
     name: 'Services',
-    title: 'Freight & Delivery Services | EagleWing Express',
+    title: 'Tailgate Delivery, Pallet & LTL Freight | Vancouver Island | EagleWing Express',
     description:
       'Tailgate delivery, daily Island runs, a daily Lower Mainland run, express, pallet/LTL and full loads for businesses and homes on Vancouver Island.',
     priority: '0.9',
@@ -68,7 +68,7 @@ export const pages = [
     path: '/contact',
     file: 'contact.html',
     name: 'Contact & quote',
-    title: 'Contact & Free Quote | EagleWing Express',
+    title: 'Free Freight Quote, Vancouver Island | EagleWing Express',
     description:
       'Request a free freight quote or call (236) 888-3135. Phones Mon–Fri 8 am–8 pm; deliveries 7 days a week by booking.',
     priority: '0.8',
@@ -89,6 +89,45 @@ export const pages = [
     description:
       'How EagleWing Express collects, uses and protects your personal information under British Columbia’s Personal Information Protection Act (PIPA).',
     priority: '0.3',
+  },
+  // Search landing pages (OpsVera SEO plan, 3 Dec 2026). Content: src/data/landing.js
+  {
+    path: '/tailgate-delivery',
+    file: 'tailgate-delivery.html',
+    name: 'Tailgate delivery',
+    title: 'Tailgate Delivery on Vancouver Island | EagleWing Express',
+    description:
+      'Tailgate delivery on Vancouver Island: 3 and 5 ton trucks with tailgate lifts lower pallets and heavy items to the ground. No loading dock or forklift needed.',
+    priority: '0.9',
+  },
+  {
+    path: '/mainland-freight',
+    file: 'mainland-freight.html',
+    name: 'Mainland freight',
+    title: 'Nanaimo to Vancouver Freight, Daily | EagleWing Express',
+    description:
+      'Daily freight between Vancouver Island and the Lower Mainland via the Duke Point – Tsawwassen ferry, with 3 and 5 ton tailgate trucks. Free quotes.',
+    priority: '0.9',
+  },
+  {
+    path: '/freight/nanaimo',
+    file: 'freight/nanaimo.html',
+    name: 'Nanaimo',
+    parent: { name: 'Coverage', path: '/coverage' },
+    title: 'Nanaimo Freight Delivery | EagleWing Express',
+    description:
+      'Freight and tailgate delivery in Nanaimo from our base terminal, with daily Island runs and a daily run to the Lower Mainland from Duke Point.',
+    priority: '0.8',
+  },
+  {
+    path: '/freight/victoria',
+    file: 'freight/victoria.html',
+    name: 'Victoria',
+    parent: { name: 'Coverage', path: '/coverage' },
+    title: 'Victoria Freight Delivery | EagleWing Express',
+    description:
+      'Freight and tailgate delivery in Victoria, BC, with daily Island runs to Nanaimo, Campbell River and Port Alberni, and a daily Lower Mainland connection.',
+    priority: '0.8',
   },
 ]
 

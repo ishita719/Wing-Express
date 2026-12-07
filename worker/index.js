@@ -11,7 +11,10 @@
 import { handleQuote, json } from './quote.js'
 
 const PRIMARY_HOST = 'eaglewingexpress.ca'
-const ROUTES = new Set(['/', '/about', '/services', '/how-it-works', '/coverage', '/faq', '/contact', '/terms', '/privacy'])
+const ROUTES = new Set([
+  '/', '/about', '/services', '/how-it-works', '/coverage', '/faq', '/contact', '/terms', '/privacy',
+  '/tailgate-delivery', '/mainland-freight', '/freight/nanaimo', '/freight/victoria',
+])
 
 function withHeaders(res, extra) {
   const out = new Response(res.body, res)

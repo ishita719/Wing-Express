@@ -14,12 +14,13 @@
  * It also writes dist/404.html (noindex), dist/sitemap.xml with today's date
  * as <lastmod>, and dist/robots.txt.
  */
-import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, rmSync, mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { pages, SITE_NAME, notFoundMeta } from '../src/data/seo.js'
 import { faqs, services } from '../src/data/site.js'
+import { landingFor } from '../src/data/landing.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -75,9 +76,10 @@ for (const page of pages) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: page.name, item: url },
-      ],
+        { name: 'Home', item: `${SITE}/` },
+        ...(page.parent ? [{ name: page.parent.name, item: `${SITE}${page.parent.path}` }] : []),
+        { name: page.name, item: url },
+      ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
     })
   }
   if (page.path === '/faq') {
@@ -106,8 +108,28 @@ for (const page of pages) {
       })),
     })
   }
+  // Landing pages: a Service entry and the page's own FAQ.
+  const landing = landingFor(page.path)
+  if (landing) {
+    extra += jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: landing.service.name,
+      serviceType: 'Freight delivery',
+      url,
+      description: landing.intro,
+      provider: { '@id': `${SITE}/#business` },
+      areaServed: landing.service.areaServed,
+    })
+    extra += jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: landing.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    })
+  }
   if (extra) html = html.replace('</head>', () => `${extra}  </head>`)
 
+  mkdirSync(dirname(join(dist, page.file)), { recursive: true })
   writeFileSync(join(dist, page.file), withBody(html, page.path))
 }
 

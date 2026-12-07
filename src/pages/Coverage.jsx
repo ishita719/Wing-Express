@@ -1,4 +1,5 @@
-import { MapPinned } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { MapPinned, ArrowRight } from 'lucide-react'
 import PageHero from '../components/layout/PageHero'
 import CoverageSection from '../components/sections/Coverage'
 import RoadDivider from '../components/sections/RoadDivider'
@@ -17,6 +18,25 @@ export default function Coverage() {
       />
       <TrustMarquee />
       <CoverageSection />
+      <section className="bg-white pb-16" aria-labelledby="town-pages-title">
+        <div className="container-x">
+          <h2 id="town-pages-title" className="text-2xl text-ink sm:text-3xl">Freight by town</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            {[
+              { label: 'Nanaimo freight delivery', to: '/freight/nanaimo' },
+              { label: 'Victoria freight delivery', to: '/freight/victoria' },
+              { label: 'Nanaimo to Vancouver freight', to: '/mainland-freight' },
+            ].map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="card card-hover flex items-center justify-between p-5 font-semibold text-ink">
+                  {l.label}
+                  <ArrowRight className="size-4 text-crimson" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <RoadDivider rounded={false} />
       <CtaBand />
     </>

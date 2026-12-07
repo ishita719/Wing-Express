@@ -15,6 +15,9 @@ function Col({ title, children }) {
   )
 }
 
+// Towns with their own page; the rest link to Coverage.
+const townPages = { Nanaimo: '/freight/nanaimo', Victoria: '/freight/victoria' }
+
 const linkCls = 'text-sm text-white/60 transition hover:text-crimson-400'
 
 /** Giant outlined wordmark that fills with crimson as the footer scrolls in. */
@@ -62,7 +65,13 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <Col title="Company">
             <ul className="space-y-3">
-              {[{ label: 'Home', to: '/' }, ...navLinks, { label: 'Contact & quote', to: '/contact' }].map((l) => (
+              {[
+                { label: 'Home', to: '/' },
+                ...navLinks,
+                { label: 'Tailgate delivery', to: '/tailgate-delivery' },
+                { label: 'Mainland freight', to: '/mainland-freight' },
+                { label: 'Contact & quote', to: '/contact' },
+              ].map((l) => (
                 <li key={l.to}>
                   <Link to={l.to} className={linkCls}>
                     {l.label}
@@ -78,7 +87,7 @@ export default function Footer() {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-1">
               {coverage.all.map((town) => (
                 <li key={town}>
-                  <Link to="/coverage" className={linkCls}>
+                  <Link to={townPages[town] || '/coverage'} className={linkCls}>
                     {town}
                   </Link>
                 </li>

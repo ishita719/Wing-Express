@@ -11,7 +11,8 @@ export default function HowItWorks() {
       <PageHero
         eyebrow="How it works"
         icon={Route}
-        title="From your first call to a confirmed delivery"
+        title="How to Book Freight Delivery on Vancouver Island"
+        subtitle="From your first call to a confirmed delivery"
         text="Booking with EagleWing Express takes four simple steps. Here is what happens, how to book, and how to get your shipment ready."
       />
       <Process />

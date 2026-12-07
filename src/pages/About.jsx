@@ -11,7 +11,8 @@ export default function About() {
       <PageHero
         eyebrow="About us"
         icon={Building2}
-        title="A local carrier for Vancouver Island"
+        title="About EagleWing Express, Nanaimo Freight Company"
+        subtitle="A local carrier for Vancouver Island"
         text="Established in 2024 by owner Gurkirat Jawanda, EagleWing Express Ltd. is based in Nanaimo, on Vancouver Island, British Columbia, running daily freight from Victoria to Campbell River and Port Alberni, plus a daily run to the Lower Mainland — with 3 and 5 ton tailgate trucks."
       >
         <Button href="/coverage" variant="ghost">See where we go</Button>

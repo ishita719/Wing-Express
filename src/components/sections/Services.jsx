@@ -18,11 +18,11 @@ export default function Services() {
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map(({ icon: Icon, title, text, highlight }, i) => (
+          {services.map(({ icon: Icon, title, text, highlight, to }, i) => (
             <Reveal key={title} as="article" delay={(i % 4) * 80} className="h-full">
               <SpotlightCard
                 as={Link}
-                to="/contact"
+                to={to || '/contact'}
                 className={`card card-hover flex h-full flex-col p-7 ${highlight ? '!border-crimson/40 ring-1 ring-crimson/20' : ''}`}
               >
                 {highlight && (
@@ -36,7 +36,7 @@ export default function Services() {
                 <h3 className="relative mt-6 text-xl">{title}</h3>
                 <p className="relative mt-3 flex-1 text-sm leading-relaxed text-muted">{text}</p>
                 <span className="relative mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-                  Get a quote
+                  {to ? 'Learn more' : 'Get a quote'}
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </SpotlightCard>

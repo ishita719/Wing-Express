@@ -10,7 +10,7 @@ import BrandMark from '../ui/BrandMark'
  * a slowly turning dashed ring with the page's icon floating beside it;
  * along the bottom a small truck drives across a road.
  */
-export default function PageHero({ eyebrow, title, text, icon: Icon, children }) {
+export default function PageHero({ eyebrow, title, subtitle, text, icon: Icon, children, crumbs = [] }) {
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-br from-charcoal-950 via-charcoal to-charcoal-3 pt-36 pb-28 text-white lg:pt-44 lg:pb-32">
       {/* ambient */}
@@ -24,6 +24,14 @@ export default function PageHero({ eyebrow, title, text, icon: Icon, children })
             <Link to="/" className="transition hover:text-white">
               Home
             </Link>
+            {crumbs.map((c) => (
+              <span key={c.to} className="flex items-center gap-1.5">
+                <ChevronRight className="size-3.5" aria-hidden="true" />
+                <Link to={c.to} className="transition hover:text-white">
+                  {c.label}
+                </Link>
+              </span>
+            ))}
             <ChevronRight className="size-3.5" aria-hidden="true" />
             <span className="text-white/85">{eyebrow}</span>
           </nav>
@@ -34,6 +42,11 @@ export default function PageHero({ eyebrow, title, text, icon: Icon, children })
           <h1 className="text-4xl leading-[1.08] font-extrabold sm:text-5xl lg:text-[3.4rem]">
             <SplitWords text={title} delay={150} step={70} />
           </h1>
+          {subtitle && (
+            <Reveal as="p" delay={350} className="mt-4 text-xl font-semibold text-white/85 sm:text-2xl">
+              {subtitle}
+            </Reveal>
+          )}
           {text && (
             <Reveal as="p" delay={450} className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
               {text}

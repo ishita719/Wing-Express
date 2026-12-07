@@ -22,7 +22,7 @@ export default function RealTruck({ className = 'w-full', bounce = false, spinni
         src={TRUCK_SRC}
         width={TRUCK_W}
         height={TRUCK_H}
-        alt="EagleWing Express box truck"
+        alt="EagleWing Express box truck with tailgate lift (illustration)"
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         draggable="false"

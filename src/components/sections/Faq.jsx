@@ -38,18 +38,24 @@ function FaqItem({ q, a, open, onToggle, id }) {
   )
 }
 
-export default function Faq() {
+/** FAQ accordion. Defaults to the site-wide FAQ; landing pages pass their own items. */
+export default function Faq({
+  items = faqs,
+  idPrefix = 'faq',
+  title = 'Frequently asked questions',
+  text = 'Everything shippers usually ask before their first booking.',
+}) {
   const [open, setOpen] = useState(0)
 
   return (
-    <section id="faq" className="bg-white py-20 sm:py-28" aria-labelledby="faq-title">
+    <section id={idPrefix} className="bg-white py-20 sm:py-28" aria-labelledby={`${idPrefix}-title`}>
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeading
-            id="faq-title"
+            id={`${idPrefix}-title`}
             eyebrow="FAQ"
-            title="Frequently asked questions"
-            text="Everything shippers usually ask before their first booking."
+            title={title}
+            text={text}
           />
           <Reveal delay={100} className="mt-6 text-sm text-muted">
             Still have a question?{' '}
@@ -59,8 +65,8 @@ export default function Faq() {
           </Reveal>
         </div>
         <Reveal className="space-y-3 lg:col-span-8">
-          {faqs.map((f, i) => (
-            <FaqItem key={f.q} id={`faq-${i}`} {...f} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
+          {items.map((f, i) => (
+            <FaqItem key={f.q} id={`${idPrefix}-${i}`} {...f} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
           ))}
         </Reveal>
       </div>

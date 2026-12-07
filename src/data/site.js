@@ -72,12 +72,14 @@ export const services = [
   {
     icon: ArrowDownToLine,
     title: 'Tailgate Delivery',
+    to: '/tailgate-delivery',
     text: 'No dock needed. Our 3 and 5 ton trucks carry tailgate lifts, so we lower pallets and heavy items to the ground at homes, job sites and shops without a loading dock or forklift.',
     highlight: true,
   },
   {
     icon: Ship,
     title: 'Daily Mainland Run',
+    to: '/mainland-freight',
     text: 'We run Duke Point to Tsawwassen every day, moving freight between Vancouver Island and the Lower Mainland. Ask dispatch which mainland cities we can reach for your shipment.',
     highlight: true,
   },

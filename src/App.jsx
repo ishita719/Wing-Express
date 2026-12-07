@@ -10,6 +10,8 @@ import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 import Terms from './pages/Terms'
 import Privacy from './pages/Privacy'
+import Landing from './pages/Landing'
+import { landingPages } from './data/landing'
 
 export default function App() {
   return (
@@ -24,6 +26,9 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="terms" element={<Terms />} />
         <Route path="privacy" element={<Privacy />} />
+        {landingPages.map((p) => (
+          <Route key={p.path} path={p.path.slice(1)} element={<Landing page={p} />} />
+        ))}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
