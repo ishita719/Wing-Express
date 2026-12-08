@@ -14,6 +14,19 @@ import './index.css'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 
+// Lead counting (SEO plan task 10): when a phone or email link is tapped, tell the
+// Worker which kind it was. No cookie, no ID, nothing about the visitor is sent.
+document.addEventListener(
+  'click',
+  (e) => {
+    const a = e.target.closest?.('a[href^="tel:"], a[href^="mailto:"]')
+    if (!a || !navigator.sendBeacon) return
+    const type = a.getAttribute('href').startsWith('tel:') ? 'call' : 'email'
+    navigator.sendBeacon('/api/event', new Blob([JSON.stringify({ type })], { type: 'application/json' }))
+  },
+  { capture: true },
+)
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

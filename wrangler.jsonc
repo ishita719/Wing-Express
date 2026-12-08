@@ -22,5 +22,8 @@
   },
   // Cloudflare Email Routing: lets the Worker email the (verified) company inbox
   "send_email": [{ "name": "QUOTE_EMAIL", "destination_address": "expresseaglewing@gmail.com" }],
+  // Cookie-free lead counter (worker/leads.js): monthly counts only, no personal data.
+  "durable_objects": { "bindings": [{ "name": "LEADS", "class_name": "LeadCounter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LeadCounter"] }],
   "observability": { "enabled": true }
 }

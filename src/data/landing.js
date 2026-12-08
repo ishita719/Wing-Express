@@ -117,14 +117,14 @@ export const landingPages = [
       {
         heading: 'From anywhere on our Island network',
         paras: [
-          'We serve eight Island communities, from Victoria up to Campbell River and west to Port Alberni. Tell us your pickup town when you book, and dispatch will confirm how your shipment connects to the mainland run.',
+          'We serve eight Island communities, from Victoria up to Campbell River and west to Port Alberni. Give us your pickup town when you book, and we will confirm how it connects to the mainland run.',
         ],
         links: [{ label: 'See our coverage area', to: '/coverage' }],
       },
       {
-        heading: 'Where we deliver on the mainland',
+        heading: 'Mainland delivery points and cut-off',
         paras: [
-          'Lower Mainland delivery points are confirmed for each shipment. Ask dispatch whether we reach your city: call us, or put the address on the quote form and we will tell you before you book.',
+          'Lower Mainland delivery points, and the cut-off time for each day’s run, are confirmed when you book. Call us or put the addresses on the quote form, and you will have the answer before anything moves.',
         ],
       },
       {
@@ -139,7 +139,7 @@ export const landingPages = [
       {
         heading: 'Booking and timing',
         paras: [
-          'Book by phone Monday to Friday, 8 am to 8 pm, or send the quote form at any time. Deliveries run seven days a week by booking. Ask dispatch for the cut-off time for the next run when you book.',
+          'Book by phone Monday to Friday, 8 am to 8 pm, or send the quote form at any time. Deliveries run seven days a week by booking.',
         ],
       },
     ],
@@ -150,7 +150,7 @@ export const landingPages = [
       },
       {
         q: 'Which Lower Mainland cities do you deliver to?',
-        a: 'Mainland delivery points are confirmed for each shipment. Ask dispatch, or put the delivery address on the quote form, and we will confirm before you book.',
+        a: 'Mainland delivery points are confirmed for each shipment. Call us, or put the delivery address on the quote form, and we will confirm before you book.',
       },
       {
         q: 'Can you pick up on the mainland and deliver to the Island?',
@@ -158,7 +158,7 @@ export const landingPages = [
       },
       {
         q: 'Is there a cut-off time for the daily run?',
-        a: 'Ask dispatch for the cut-off for the next run when you book. The earlier you book, the easier it is to get your freight on the run you want.',
+        a: 'The cut-off for each day’s run is confirmed when you book. The earlier you book, the easier it is to get your freight on the run you want.',
       },
       {
         q: 'How much does it cost to ship freight from Nanaimo to Vancouver?',

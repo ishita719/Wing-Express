@@ -17,6 +17,7 @@
  * email / phone fallback instead of pretending the request was sent.
  */
 import { EmailMessage } from 'cloudflare:email'
+import { countLead } from './leads.js'
 
 const REQUIRED = ['name', 'phone', 'email', 'from', 'to', 'cargo']
 const LABELS = {
@@ -118,6 +119,7 @@ export async function handleQuote(request, env) {
     try {
       const raw = mime({ from, to: env.QUOTE_TO_EMAIL, replyTo: data.email, replyName: data.name, subject, html })
       await env.QUOTE_EMAIL.send(new EmailMessage(from, env.QUOTE_TO_EMAIL, raw))
+      await countLead(env, 'quote')
       return json({ ok: true })
     } catch (err) {
       console.error('Email Routing send failed:', err?.message || err)
@@ -142,6 +144,7 @@ export async function handleQuote(request, env) {
   })
 
   if (!res.ok) return json({ ok: false, error: 'Email provider error' }, 502)
+  await countLead(env, 'quote')
   return json({ ok: true })
 }
 

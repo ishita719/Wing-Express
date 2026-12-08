@@ -4,11 +4,16 @@
  * - www.eaglewingexpress.ca → 301 redirect to https://eaglewingexpress.ca
  * - http://, trailing slash, .html and /index.html → 301 to the clean https URL
  * - /api/quote → quote form handler (validated + rate limited)
+ * - /api/event, /api/leads → cookie-free lead counts (worker/leads.js)
  * - known pages → the static site in /dist (Workers Static Assets)
  * - unknown pages → the site's 404 page with a real 404 status
  * - *.workers.dev → X-Robots-Tag: noindex so only the real domain is indexed
  */
 import { handleQuote, json } from './quote.js'
+import { handleEvent, handleReport } from './leads.js'
+
+// Durable Object class for the lead counter (binding LEADS in wrangler.jsonc)
+export { LeadCounter } from './leads.js'
 
 const PRIMARY_HOST = 'eaglewingexpress.ca'
 const ROUTES = new Set([
@@ -69,6 +74,9 @@ export default {
         headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
       })
     }
+
+    if (url.pathname === '/api/event') return handleEvent(request, env)
+    if (url.pathname === '/api/leads') return handleReport(request, env)
 
     if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'Not found' }, 404)
 
