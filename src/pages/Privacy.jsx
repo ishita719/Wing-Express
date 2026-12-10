@@ -26,6 +26,7 @@ const sections = [
         'records of the services we provide to you.',
       ],
       'Our website does not use advertising or tracking cookies.',
+      'To see how many people get in touch through the website, we count anonymously how many quote forms are sent and how many times the phone number or email address is tapped. Only the monthly totals are kept: no cookies are used and no personal data is stored.',
     ],
   },
   {

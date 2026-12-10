@@ -6,9 +6,14 @@
  * no IP address, no cookie, no personal details, so the privacy policy is unchanged.
  *
  * Storage: one SQLite-backed Durable Object (binding LEADS, free plan).
- * Report: GET /api/leads?key=… shows the monthly totals. It stays switched off (404)
- * until the account owner adds a LEADS_KEY secret in Cloudflare; the key is never
- * stored in code.
+ * Abuse limits on /api/event: only "call" or "email" is counted (anything else is
+ * ignored), only from a page on our own site (Origin header), and at most 3 per
+ * visitor per minute (EVENT_LIMITER), so bots cannot inflate the monthly counts.
+ *
+ * Report: /api/leads shows a small page where the owner types the key; the page sends
+ * it in the X-Leads-Key request header, never in the web address, so it does not end
+ * up in browser history or logs. Switched off (404) until the account owner adds a
+ * LEADS_KEY secret in Cloudflare; the key is never stored in code.
  */
 import { DurableObject } from 'cloudflare:workers'
 
@@ -48,12 +53,17 @@ export async function countLead(env, type) {
   }
 }
 
+const EVENT_TYPES = ['call', 'email']
+
 /** POST /api/event {"type":"call"|"email"}: sent by the browser when a phone or email link is tapped. */
 export async function handleEvent(request, env) {
   if (request.method !== 'POST') return new Response(null, { status: 405 })
-  if (env.QUOTE_LIMITER) {
+  // Only beacons from our own pages: browsers send Origin on POST; other origins are ignored.
+  if (request.headers.get('Origin') !== new URL(request.url).origin) return new Response(null, { status: 204 })
+  const limiter = env.EVENT_LIMITER || env.QUOTE_LIMITER
+  if (limiter) {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
-    const { success } = await env.QUOTE_LIMITER.limit({ key: `event:${ip}` })
+    const { success } = await limiter.limit({ key: `event:${ip}` })
     if (!success) return new Response(null, { status: 204 })
   }
   let type = ''
@@ -63,32 +73,67 @@ export async function handleEvent(request, env) {
   } catch {
     type = ''
   }
-  if (type === 'call' || type === 'email') await countLead(env, type)
+  if (EVENT_TYPES.includes(type)) await countLead(env, type)
   return new Response(null, { status: 204 })
 }
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+/** Same length and same characters, compared without stopping at the first difference. */
+function sameKey(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return diff === 0
+}
 
-/** GET /api/leads?key=…: monthly totals for the owner. Off (404) until LEADS_KEY is set. */
+const noStore = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' }
+
+// The owner's page: a key box; the script sends the key in the X-Leads-Key header (never in the URL).
+const REPORT_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>EagleWing leads</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;color:#1b1f27}table{border-collapse:collapse;margin-top:16px}td,th{padding:6px 14px;border-bottom:1px solid #ddd;text-align:left}th{font-size:12px;text-transform:uppercase;color:#5b6472}input{padding:8px;font-size:15px;width:260px}button{padding:8px 14px;font-size:15px}.note{color:#5b6472;font-size:13px}</style></head>
+<body><h1>Website leads by month</h1>
+<form id="f"><label>Report key <input id="k" type="password" autocomplete="off" required></label> <button>Show</button></form>
+<p id="msg" class="note"></p><div id="out"></div>
+<p class="note">Counts only: no names, numbers or IP addresses are stored. A tap means someone opened the phone or email link; it does not prove a call was made.</p>
+<script>
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const msg = document.getElementById('msg'), out = document.getElementById('out')
+  msg.textContent = 'Loading…'; out.textContent = ''
+  const r = await fetch('/api/leads', { method: 'POST', headers: { 'X-Leads-Key': document.getElementById('k').value } })
+  if (r.status === 429) { msg.textContent = 'Too many tries. Wait a minute, then try again.'; return }
+  if (!r.ok) { msg.textContent = 'Wrong key.'; return }
+  const rows = await r.json(); msg.textContent = ''
+  const months = [...new Set(rows.map((x) => x.month))]
+  const n = (m, t) => (rows.find((x) => x.month === m && x.type === t) || {}).n || 0
+  const t = document.createElement('table')
+  t.innerHTML = '<tr><th>Month</th><th>Quote forms sent</th><th>Phone taps</th><th>Email taps</th></tr>'
+  if (!months.length) t.insertRow().insertCell().textContent = 'No leads counted yet.'
+  for (const m of months) { const tr = t.insertRow(); for (const v of [m, n(m, 'quote'), n(m, 'call'), n(m, 'email')]) tr.insertCell().textContent = v }
+  out.appendChild(t)
+})
+</script></body></html>`
+
+/**
+ * /api/leads: GET shows the key page; POST with the X-Leads-Key header returns the
+ * monthly totals as JSON. Off (404) until the LEADS_KEY secret is set. A key in the
+ * web address is not accepted.
+ */
 export async function handleReport(request, env) {
-  const key = new URL(request.url).searchParams.get('key') || ''
-  if (!env.LEADS || !env.LEADS_KEY || key.length !== env.LEADS_KEY.length || key !== env.LEADS_KEY) {
-    return new Response('Not found', { status: 404 })
+  if (!env.LEADS || !env.LEADS_KEY) return new Response('Not found', { status: 404 })
+  if (request.method === 'GET') {
+    return new Response(REPORT_PAGE, { headers: { 'Content-Type': 'text/html; charset=utf-8', ...noStore } })
+  }
+  if (request.method !== 'POST') return new Response(null, { status: 405 })
+  // Slow down key guessing: the same per-visitor limit as the beacons.
+  const limiter = env.EVENT_LIMITER || env.QUOTE_LIMITER
+  if (limiter) {
+    const { success } = await limiter.limit({ key: `report:${request.headers.get('CF-Connecting-IP') || 'unknown'}` })
+    if (!success) return new Response(JSON.stringify({ ok: false }), { status: 429, headers: { 'Content-Type': 'application/json', ...noStore } })
+  }
+  if (!sameKey(request.headers.get('X-Leads-Key') || '', env.LEADS_KEY)) {
+    return new Response(JSON.stringify({ ok: false }), { status: 403, headers: { 'Content-Type': 'application/json', ...noStore } })
   }
   const rows = await counter(env).report()
-  const months = [...new Set(rows.map((r) => r.month))]
-  const get = (m, t) => rows.find((r) => r.month === m && r.type === t)?.n ?? 0
-  const body = months.length
-    ? months
-        .map((m) => `<tr><td>${esc(m)}</td>${LEAD_TYPES.map((t) => `<td>${get(m, t)}</td>`).join('')}</tr>`)
-        .join('')
-    : '<tr><td colspan="4">No leads counted yet.</td></tr>'
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>EagleWing leads</title>
-<style>body{font-family:system-ui,sans-serif;margin:24px;color:#1b1f27}table{border-collapse:collapse}td,th{padding:6px 14px;border-bottom:1px solid #ddd;text-align:left}th{font-size:12px;text-transform:uppercase;color:#5b6472}</style></head>
-<body><h1>Website leads by month</h1><table><tr><th>Month</th><th>Quote forms sent</th><th>Phone taps</th><th>Email taps</th></tr>${body}</table>
-<p style="color:#5b6472;font-size:13px">Counts only: no names, numbers or IP addresses are stored. A tap means someone opened the phone or email link; it does not prove a call was made.</p></body></html>`
-  return new Response(html, {
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
-  })
+  return new Response(JSON.stringify(rows), { headers: { 'Content-Type': 'application/json', ...noStore } })
 }

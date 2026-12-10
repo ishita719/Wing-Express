@@ -390,6 +390,6 @@ export const pricing = {
 }
 
 export const legal = {
-  updated: 'November 2026',
+  updated: 'December 2026',
   privacyContact: `Privacy contact: ${company.legalName}, ${company.email}, ${company.phone}`,
 }
