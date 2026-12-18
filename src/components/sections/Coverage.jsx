@@ -5,6 +5,7 @@ import Reveal from '../ui/Reveal'
 import Button from '../ui/Button'
 import { coverage, communities, company } from '../../data/site'
 import { tel } from '../../lib/utils'
+import { mainlandCityList } from '../../data/mainland'
 
 const W = 1000
 const H = 320
@@ -201,7 +202,7 @@ export default function Coverage() {
             <h3 className="text-2xl">Daily Island to Mainland run</h3>
             <p className="mt-2 text-sm leading-relaxed text-white/70">
               We cross Duke Point (Nanaimo) to Tsawwassen every day, moving freight between Vancouver Island and the Lower
-              Mainland. Ask dispatch which mainland cities we can reach for your shipment.
+              Mainland, serving {mainlandCityList}.
             </p>
           </div>
           <Button href="/contact" className="shrink-0">

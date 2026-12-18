@@ -12,10 +12,11 @@
  *
  *  NOT confirmed yet — do not add until the client provides them:
  *   insurance amount, NSC status, bill of lading, base town, founding
- *   year, owner/dispatcher name, mainland cities and cut-off times,
+ *   year, owner/dispatcher name (all since confirmed; mainland cities in mainland.js; no cut-off to be published),
  *   photos, reviews. Never claim "best" without proof (Competition Act).
  * ─────────────────────────────────────────────────────────────
  */
+import { mainlandCityList } from './mainland.js'
 import {
   Truck, Package, Boxes, Zap, Building2, Home, Route, Clock,
   Headset, BadgeDollarSign, HandHeart, Mountain, Ship, ArrowDownToLine,
@@ -80,7 +81,7 @@ export const services = [
     icon: Ship,
     title: 'Daily Mainland Run',
     to: '/mainland-freight',
-    text: 'We run Duke Point to Tsawwassen every day, moving freight between Vancouver Island and the Lower Mainland. Ask dispatch which mainland cities we can reach for your shipment.',
+    text: 'We run Duke Point to Tsawwassen every day, moving freight between Vancouver Island and the Lower Mainland, from Vancouver and Richmond to Surrey, Langley and Abbotsford.',
     highlight: true,
   },
   {
@@ -279,7 +280,7 @@ export const faqs = [
   },
   {
     q: 'Do you deliver to the mainland?',
-    a: 'Yes. We run between Vancouver Island and the Lower Mainland every day via the Duke Point – Tsawwassen ferry. Ask dispatch which mainland cities we can reach for your shipment.',
+    a: `Yes. We run between Vancouver Island and the Lower Mainland every day via the Duke Point – Tsawwassen ferry. On the mainland we serve ${mainlandCityList}.`,
   },
   {
     q: 'What are your hours?',

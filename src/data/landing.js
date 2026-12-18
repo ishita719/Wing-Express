@@ -13,6 +13,8 @@
  * Distances are approximate road distances, from the same figures as the Coverage page.
  */
 
+import { mainlandCities, mainlandCityList } from './mainland.js'
+
 export const landingPages = [
   {
     path: '/tailgate-delivery',
@@ -105,7 +107,7 @@ export const landingPages = [
     subtitle: 'Vancouver Island to the Lower Mainland via Duke Point – Tsawwassen',
     intro:
       'EagleWing Express runs freight between Vancouver Island and the Lower Mainland every day. Our daily Nanaimo to Vancouver freight run crosses on the Duke Point – Tsawwassen ferry, with 3 and 5 ton tailgate trucks for businesses and homes.',
-    service: { name: 'Vancouver Island to Lower Mainland freight', areaServed: ['Vancouver Island, BC', 'Lower Mainland, BC'] },
+    service: { name: 'Vancouver Island to Lower Mainland freight', areaServed: ['Vancouver Island, BC', 'Lower Mainland, BC', ...mainlandCities.map((c) => `${c}, BC`)] },
     sections: [
       {
         heading: 'One run, every day',
@@ -122,10 +124,12 @@ export const landingPages = [
         links: [{ label: 'See our coverage area', to: '/coverage' }],
       },
       {
-        heading: 'Mainland delivery points and cut-off',
+        heading: 'Lower Mainland cities we serve',
         paras: [
-          'Lower Mainland delivery points, and the cut-off time for each day’s run, are confirmed when you book. Call us or put the addresses on the quote form, and you will have the answer before anything moves.',
+          'Our daily mainland run picks up and delivers in these Lower Mainland cities:',
         ],
+        list: mainlandCities,
+        links: [{ label: 'Get a free quote', to: '/contact' }],
       },
       {
         heading: 'What we carry',
@@ -150,15 +154,11 @@ export const landingPages = [
       },
       {
         q: 'Which Lower Mainland cities do you deliver to?',
-        a: 'Mainland delivery points are confirmed for each shipment. Call us, or put the delivery address on the quote form, and we will confirm before you book.',
+        a: `We serve ${mainlandCityList}.`,
       },
       {
         q: 'Can you pick up on the mainland and deliver to the Island?',
         a: 'Our daily run moves freight between the Island and the Lower Mainland. Give us both addresses when you book and dispatch will confirm the pickup.',
-      },
-      {
-        q: 'Is there a cut-off time for the daily run?',
-        a: 'The cut-off for each day’s run is confirmed when you book. The earlier you book, the easier it is to get your freight on the run you want.',
       },
       {
         q: 'How much does it cost to ship freight from Nanaimo to Vancouver?',
@@ -228,7 +228,7 @@ export const landingPages = [
       },
       {
         q: 'Can you ship freight from Nanaimo to Vancouver?',
-        a: 'Yes. We run freight between Vancouver Island and the Lower Mainland every day on the Duke Point – Tsawwassen ferry. Ask dispatch whether we reach your mainland city.',
+        a: 'Yes. We run freight between Vancouver Island and the Lower Mainland every day on the Duke Point – Tsawwassen ferry, serving Vancouver, Burnaby, Richmond, Surrey, Abbotsford and other Lower Mainland cities.',
       },
       {
         q: 'Can you ship from Nanaimo to Victoria or Campbell River?',
@@ -292,7 +292,7 @@ export const landingPages = [
       },
       {
         q: 'Can you ship freight from Victoria to Vancouver?',
-        a: 'Our daily mainland run crosses from Nanaimo on the Duke Point – Tsawwassen ferry. Ask dispatch how your Victoria shipment connects to it, and whether we reach your mainland city.',
+        a: 'Our daily mainland run crosses from Nanaimo on the Duke Point – Tsawwassen ferry. We serve Vancouver, Burnaby, Richmond, Surrey, Abbotsford and other Lower Mainland cities; ask dispatch how your Victoria shipment connects to the run.',
       },
       {
         q: 'Do you offer tailgate delivery in Victoria?',

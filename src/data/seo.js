@@ -106,7 +106,7 @@ export const pages = [
     name: 'Mainland freight',
     title: 'Nanaimo to Vancouver Freight, Daily | EagleWing Express',
     description:
-      'Daily freight between Vancouver Island and the Lower Mainland via the Duke Point – Tsawwassen ferry, with 3 and 5 ton tailgate trucks. Free quotes.',
+      'Daily Nanaimo to Vancouver freight via Duke Point – Tsawwassen, serving Vancouver, Burnaby, Richmond, Surrey, Langley, Abbotsford and more. Free quotes.',
     priority: '0.9',
   },
   {
